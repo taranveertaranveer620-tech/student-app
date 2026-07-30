@@ -1,0 +1,95 @@
+        <div class="container-fluid">
+            <div class="row">
+                <div class="row pt-3 ps-2">
+     <div class="col-12 font-weight-bold" style="color:#007bff; font-weight: bold; font-size: 18px;">
+    📘Add New Task
+</div>
+</div>
+                <div class="col-lg-3 col-md-3 col-sm-6">
+                    <label class="form-label small fw-semibold text-secondary">Task Name*</label>
+                    <input #taskNameInput type="text" name="taskName" class="form-control" placeholder="Enter task name" [(ngModel)]="taskForm.taskName">
+                </div>
+                 <div class="col-lg-3 col-md-3 col-sm-6">
+                     <label class="form-label small fw-semibold text-secondary">Category*</label>
+                <select class="form-control" [(ngModel)]="taskForm.category">
+                    <option value="" disabled selected>Selected Category</option>
+                    <option value="study">study</option>
+                    <option value="personal">personal</option>
+                    <option value="college">college</option>
+                </select>
+                </div>
+                 <div class="col-lg-3 col-md-3 col-sm-6">
+                    <label class="form-label small fw-semibold text-secondary">Priority*</label>
+                <select class="form-control" [(ngModel)]="taskForm.priority">
+                    <option value="disabled selected">Selected Priority</option>
+                    <option value="high">high</option>
+                    <option value="low">low</option>
+                    <option value="medium">medium</option>
+                </select>
+                </div>
+                 <div class="col-lg-3 col-md-3 col-sm-6">
+                    <label class="form-label small fw-semibold text-secondary">Due Date*</label>
+        <input type="date" class="form-control" value="2026-07-20" [(ngModel)]="taskForm.dueDate">
+                </div>
+            </div>
+
+ <div class="row mt-4 mb-4">
+        <div class="col-12 d-flex justify-content-center">
+            <button class="btn btn-primary px-4 py-2 d-flex align-items-center gap-2" (click)="saveTask()">
+                <span>+</span> {{ isEditMode ? 'Update Task' : 'Add Task' }}
+            </button>
+             <button *ngif="isEditMode" class="btn btn-secondary px-3 py-2" (click)="isEditMode = false; resetForm()">
+                Cancel
+             </button>
+        </div>
+    </div>
+
+<div class="row"> 
+    <div class="col-lg-9">
+    </div>
+    <div class="col-lg-3">
+        Task List
+        <div class="search-container">
+             <input type="text" class="form-control ps-3" style="padding-left: 35px; height: 38px; font-size: 14px;" placeholder="Search task....." [(ngModel)]="searchText" (ngModelChange)="currentPage = 1">
+    </div>
+</div>
+</div>
+    
+<div class="table-responsive px-2">
+      <table class="table align-middle text-center mb-0">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Task Name</th>
+                <th>Category</th>
+                <th>Priority</th>
+                <th>Due Date</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr *ngIf="tasks.length === 0">
+                    <td colspan="7" class="text-muted py-4">No tasks found. Create a new task above!</td>
+                </tr>
+
+            <tr *ngFor="let task of tasks; let i = index">
+                <td>{{i + 1}}</td>
+                <td class="text-start">{{task.taskName}}</td>
+                <td><span class="badge bg-danger-subtle text-danger rounded-pill px-3 py-1">{{task.category}}</span></td>
+                <td><span class="badge bg-danger-subtle text-danger rounded-pill px-3 py-1">{{task.priority}}</span></td>
+                <td>{{task.dueDate}}</td>
+                <td><span class="badge rounded-pill px-3 py-1" [ngClass]="{'bg-danger-subtle text-danger': task.priority === 'high', 'bg-success-subtle text-success': task.priority !== 'high'}">{{task.status || 'Pending'}}</span></td>
+                <td>
+                    <div class="action-btns d-flex gap-2 justify-contnet-center">
+                        <button class="btn btn-primary btn-sm me-1" (click)="editTask(task, i)">
+                            <i class="fa fa-edit">✏️</i>
+                        </button>
+                        <button class="btn btn-danger" (click)="deleteTask(i)">🗑️</button>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+      </table>
+</div>
+    

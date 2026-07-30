@@ -1,0 +1,28 @@
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: blue;
+    padding: 15px 24px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    color: white;
+}
+
+.task-bar {
+    display: flex;
+    align-items: center;
+}
+
+.left-content {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.right-content {
+  background-color: #eef2ff;
+  color: #4f46e5;
+  padding: 0.5rem 1rem;
+  border: none;
+font-size: 0.875rem;
+  font-weight: 600;
+}
